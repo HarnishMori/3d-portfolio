@@ -18,6 +18,7 @@ const AnimatedHeadersection = ({
       scrollTrigger: withScrollTrigger
         ? {
             trigger: contextRef.current,
+            toggleActions: "play none none reverse",
           }
         : undefined,
     });

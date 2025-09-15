@@ -12,12 +12,12 @@ const App = () => {
       <Hero />
       <ServiceSummary />
       <Services/>
-      {/* <section className="min-h-screen" />
       <section className="min-h-screen" />
       <section className="min-h-screen" />
       <section className="min-h-screen" />
       <section className="min-h-screen" />
-      <section className="min-h-screen" /> */}
+      <section className="min-h-screen" />
+      <section className="min-h-screen" />
     </ReactLenis>
   );
 };

@@ -11,8 +11,8 @@ const Navbar = () => {
   const topLineRef = useRef(null);
   const bottmLineRef = useRef(null);
   const tl = useRef(null);
-  const [isOpen, setIsOpen] = useState(false);
   const iconTl = useRef(null);
+  const [isOpen, setIsOpen] = useState(false);
   const [showBurger, setShowBurger] = useState(true);
 
   useGSAP(() => {
@@ -107,6 +107,7 @@ const Navbar = () => {
             (section, index) => (
               <div key={index} ref={(el) => (linksRef.current[index] = el)}>
                 <Link
+                  onClick={()=>{if (isOpen) toggleMenu();}}
                   to={`${section}`}
                   smooth = {true}
                   offset={-60}
