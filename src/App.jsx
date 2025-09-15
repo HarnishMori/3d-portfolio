@@ -3,10 +3,11 @@ import Navbar from "./Sections/Navbar";
 import Hero from "./Sections/Hero";
 import ServiceSummary from "./Sections/ServiceSummary";
 import Services from "./Sections/Services";
+import ReactLenis from "lenis/react";
 
 const App = () => {
   return (
-    <div className="relative w-full min-h-screen overflow-x-hidden">
+    <ReactLenis root className="relative w-full min-h-screen overflow-x-hidden">
       <Navbar />
       <Hero />
       <ServiceSummary />
@@ -17,7 +18,7 @@ const App = () => {
       <section className="min-h-screen" />
       <section className="min-h-screen" />
       <section className="min-h-screen" /> */}
-    </div>
+    </ReactLenis>
   );
 };
 
