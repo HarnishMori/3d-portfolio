@@ -41,6 +41,7 @@ const Services = () => {
       {servicesData.map((service, index) => (
         <div
           className="px-10 sticky pt-6 text-white bg-black border-t-2 birder-white/30 top-0"
+          key={index}
           style={
             isDesktop
               ? {
