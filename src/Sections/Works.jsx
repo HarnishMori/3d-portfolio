@@ -5,12 +5,9 @@ import { useState } from "react";
 import { useRef } from "react";
 import { gsap } from "gsap/all";
 import { useGSAP } from "@gsap/react";
-import { overlay } from "three/tsl";
 
 const Works = () => {
-  const text = `Featured projects that have been meticulously
-    crafted with passion to drive
-    results and impact.`;
+  const text = `Featured works that blend creativity and strategy, built to leave a lasting impression.`;
 
   const [currentIndex, setCurrentIndex] = useState(null);
   const previewRef = useRef(null);
@@ -29,16 +26,16 @@ const Works = () => {
       easw: "power3.out",
     });
     gsap.from("#project", {
-      y:100,
-      opacity:0,
-      duration:1,
-      delay:0.5,
-      stagger:0.3,
-      ease:"back.out",
-      scrollTrigger:{
-        trigger:"#project",
-      }
-    })
+      y: 100,
+      opacity: 0,
+      duration: 1,
+      delay: 0.5,
+      stagger: 0.3,
+      ease: "back.out",
+      scrollTrigger: {
+        trigger: "#project",
+      },
+    });
   }, []);
 
   const handleMouseEnter = (index) => {
@@ -46,15 +43,19 @@ const Works = () => {
     setCurrentIndex(index);
 
     const el = overlayRef.current[index];
-    if(!el) return;
+    if (!el) return;
     gsap.killTweensOf(el);
-    gsap.fromTo(el, {
-      clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0% 100%)"
-    }, {
-      clipPath: "polygon(0 0, 100% 0%, 100% 100%, 0% 100%)",
-      duration: 0.15,
-      ease: "power2.out",
-    })
+    gsap.fromTo(
+      el,
+      {
+        clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0% 100%)",
+      },
+      {
+        clipPath: "polygon(0 0, 100% 0%, 100% 100%, 0% 100%)",
+        duration: 0.15,
+        ease: "power2.out",
+      }
+    );
     gsap.to(previewRef.current, {
       opacity: 1,
       duration: 0.3,
@@ -67,13 +68,13 @@ const Works = () => {
     setCurrentIndex(null);
 
     const el = overlayRef.current[index];
-    if(!el) return;
+    if (!el) return;
     gsap.killTweensOf(el);
     gsap.to(el, {
       clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0% 100%)",
       duration: 0.2,
       ease: "power2.in",
-    })
+    });
 
     gsap.to(previewRef.current, {
       opacity: 0,
@@ -151,11 +152,22 @@ const Works = () => {
                 alt={`${project.name}-bg-image`}
                 className="object-cover w-full h-full rounded-md brightness-50"
               />
-              <img
-                src={project.image}
-                alt={`${project.name}-image`}
-                className="absolute bg-center px-14 rounded-xl"
-              />
+              {project.image ? (
+                <img
+                  src={project.image}
+                  alt={`${project.name}-image`}
+                  className="absolute bg-center px-14 rounded-xl"
+                />
+              ) : project.video ? (
+                <video
+                  src={project.video}
+                  className="absolute bg-center px-14 rounded-xl"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                />
+              ) : null}
             </div>
           </div>
         ))}
@@ -165,11 +177,24 @@ const Works = () => {
           className="fixed -top-2/6 left-0 z-50 overflow-hidden border-8 border-black pointer-events-none w-[960px] md:block hidden opacity-0"
         >
           {currentIndex !== null && (
-            <img
-              src={projects[currentIndex].image}
-              alt="preview"
-              className="objext-cover w-full h-full"
-            />
+            <>
+              {projects[currentIndex].image ? (
+                <img
+                  src={projects[currentIndex].image}
+                  alt="preview"
+                  className="object-cover w-full h-full"
+                />
+              ) : projects[currentIndex].video ? (
+                <video
+                  src={projects[currentIndex].video}
+                  className="object-cover w-full h-full"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                />
+              ) : null}
+            </>
           )}
         </div>
       </div>

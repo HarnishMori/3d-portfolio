@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const Services = () => {
   const text =
-    "I build secure, high-performence full-stack apps with smooth UX to drive growth not headaches";
+    "Creating secure, scalable apps with intuitive UX to help businesses grow effortlessly.";
   const serviceRef = useRef([]);
   const isDesktop = useMediaQuery({ minWidth: "48rem " });
 
@@ -32,7 +32,7 @@ const Services = () => {
   return (
     <section id="services" className="min-h-screen bg-black rounded-t-4xl">
       <AnimatedHeadersection
-        subTitle={"behind the scene, beyond the screen"}
+        subTitle={"More than interfaces, built for impact"}
         title={"Services "}
         text={text}
         textColor={"text-white"}

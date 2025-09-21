@@ -22,7 +22,7 @@ const ServiceSummary = () => {
             }
         })
         gsap.to("#title-service-3", {
-            xPercent:100,
+            xPercent:80,
             scrollTrigger:{
                 target:"#title-service-3",
                 scrub:true
@@ -47,7 +47,7 @@ const ServiceSummary = () => {
       >
         <p>Development</p>
         <div className="w-10 h-1 md:w-32 bg-gold" />
-        <p>Deployment</p>
+        <p>Design</p>
       </div>
       <div
         id="title-service-3"

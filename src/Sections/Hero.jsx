@@ -6,13 +6,18 @@ import AnimatedHeadersection from "../components/AnimatedHeadersection";
 
 const Hero = () => {
   const isMobile = useMediaQuery({ maxWidth: 853 });
-  const text = `I help growing brands and startups gain an
-                    \n unfair advantage through 
-                    \n premium results driven webs/apps`;
+  const text = `Helping growing businesses gain \n
+   an edge with high-impact\n
+    web and app solutions.`;
 
   return (
     <section id="home" className="flex flex-col justify-end min-h-screen">
-      <AnimatedHeadersection subTitle={"404 error not found"} title={"Harnish"} text={text} textColor={"text-black"} />
+      <AnimatedHeadersection
+        subTitle={"404 error not found"}
+        title={"Harnish"}
+        text={text}
+        textColor={"text-black"}
+      />
 
       <figure
         className="absolute inset-0 -z-50 "

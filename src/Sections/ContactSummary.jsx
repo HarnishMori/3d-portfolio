@@ -1,10 +1,60 @@
+import { useGSAP } from "@gsap/react";
+import Marquee from "../components/Marquee";
+import { useRef } from "react";
+import gsap from "gsap/all";
 
 const ContactSummary = () => {
+  const containerRef = useRef(null);
+  const items = [
+    "Innovation",
+    "Precision",
+    "Trust",
+    "Collaboration",
+    "Excellence",
+  ];
+  const items2 = [
+    "contact us",
+    "contact us",
+    "contact us",
+    "contact us",
+    "contact us",
+  ];
+  useGSAP(() => {
+    gsap.to(containerRef.current, {
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: "center center",
+        end:"+=800 center",
+        scrub:0.5,
+        pin:true,
+        pinSpacing:true,
+      }})
+  }, []);   
   return (
-    <section>
-        
+    <section
+      ref={containerRef}
+      className="flex flex-col items-center justify-between min-h-screen gap-12 mt-16 "
+    >
+      {/* marquee */}
+      <Marquee items={items} />
+      <div className="overflow-hidden font-light text-color contact-text-responsive text-center">
+        <p>
+          "Let's build <br />
+          <span className="font-normal ">memorable </span> &{" "}
+          <span className="italic "> inspiring </span> <br />
+          web Application <span className="text-gold">togather</span>"
+        </p>
+      </div>
+      {/* marquee */}
+      <Marquee
+        items={items2}
+        reverse={true}
+        className="text-black bg-transperent border-y-2"
+        iconClassName="stroke-gold stroke-2 text-primary"
+        icon="material-symbols-light:square"
+      />
     </section>
-  )
-}
+  );
+};
 
-export default ContactSummary
+export default ContactSummary;

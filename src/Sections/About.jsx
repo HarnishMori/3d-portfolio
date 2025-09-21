@@ -5,15 +5,12 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
 const About = () => {
-  const text = `Passionate about clean architecture
-    I build scalable, high-performance solutions
-    from prototype to production`;
-  const aboutText = `Obsessed with building fast, intuitive apps—from pixel-perfect React UIs to bulletproof serverless backends. Every line of code is a promise: quality that users feel.
-  When I’m not shipping:
-⚡️ Open-sourcing my latest experiment (or hacking on yours)
-🎥 Teaching devs on Twitch/YouTube—because rising tides lift all ships
-🧗 Rock climbing (problem-solving with real stakes)
-🎸 Strumming chords while CI pipelines pass (multitasking at its finest)`;
+  const text = `Passionate about clean, maintainable code — I design and build high-performance solutions that evolve smoothly from prototype to production.`;
+  const aboutText = `I love turning ideas into fast, seamless apps—where sleek frontends meet resilient backends. My goal is simple: write code that feels invisible to the user but unforgettable in experience.
+  💬 Contributing to developer forums and mentoring juniors
+  🛠️ Building experimental prototypes just to see what’s possible
+  🚀 Experimenting with emerging frameworks and tools
+  🎨 Designing side projects just for fun (and learning)`;
   const imgRef = useRef(null);
   useGSAP(() => {
     gsap.to("#about", {
@@ -40,7 +37,7 @@ const About = () => {
   return (
     <section id="about" className="min-h-screen bg-black rounded-b-4xl">
       <AnimatedHeaderSection
-        subTitle={"Cod with purpose, Built to scale"}
+        subTitle={"Intentional code. Infinite possibilities"}
         title={"About"}
         text={text}
         textColor={"text-white"}
